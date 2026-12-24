@@ -72,7 +72,11 @@ const OPPS=[
  {n:'مصنع بدائل منتجات مستوردة',sec:'صناعة',tr:'s',e:[1,4],sp:'الجودة الصناعية'},
  {n:'مشروع محاصيل استراتيجية',sec:'زراعة',tr:'g',e:[0,4],sp:'دراسات الجدوى'},
  {n:'مجمع تعليمي',sec:'تعليم',tr:'b',e:[0,6],sp:'دراسات الجدوى'},
- {n:'مجمع محلات تجارية',sec:'تجارة',tr:'n',e:[0,4],sp:'دراسات الجدوى'}];
+ {n:'مجمع محلات تجارية',sec:'تجارة',tr:'n',e:[0,4],sp:'دراسات الجدوى'},
+ {n:'مصنع إنتاجي لمستثمر أجنبي',sec:'استثمار أجنبي',tr:'s',e:[0,5],sp:'دراسات الجدوى',f:true}];
+const FI=OPPS.findIndex(p=>p.f);
+const CBE=['تحويل رأس المال من الخارج','فتح حساب مصرفي للشركة','تحويل الأرباح إلى الخارج'];
+const cbeQ=t=>`مستثمر أجنبي يؤسس مصنعًا في مصر: ما المطلوب بخصوص ${t}؟`;
 const POOL=[
  {sp:'تراخيص البترول',from:2,who:'خبير (أ)',y:12},{sp:'الطاقة المتجددة',from:3,who:'مهندس (ب)',y:9},{sp:'الجودة الصناعية',from:1,who:'أخصائي (ج)',y:8},
  {sp:'دراسات الجدوى',from:4,who:'محلل (د)',y:10},{sp:'الأمن السيبراني',from:5,who:'أخصائي (هـ)',y:7},{sp:'تحليل بيانات سوق العمل',from:6,who:'باحث (و)',y:6}];
@@ -100,15 +104,20 @@ function home(){return`
 <h2>مساران متكاملان</h2><div class="grid">
 <div class="card"><h3>مسار المستثمر</h3><p class="mut">يطّلع على الفرص، ويسجّل استفساره، ويتابعه حتى يصله رد واحد معتمد مهما تعددت الجهات، ويطلب كوادر فنية لمشروعه.</p></div>
 <div class="card"><h3>مسار الكفاءات الفنية الحكومية</h3><p class="mut">تسجّل الجهة احتياجها من الخبرات، فترشّح الجهات الأخرى الكوادر المناسبة بالإعارة أو التدريب المشترك بعد موافقة المعنيين.</p></div></div>
+<h2>خدمة المستثمر الأجنبي (مثال توضيحي)</h2><div class="card"><h3>استفسار يحتاج رأي البنك المركزي المصري</h3>
+<p class="mut">مستثمر أجنبي يسأل عن تحويل رأس المال أو فتح حساب للشركة أو تحويل الأرباح. تحيل وحدة التنسيق الطلب إلى الاستثمار والبنك المركزي، ويصله رد واحد معتمد.</p>
+<div class="chips" style="margin-bottom:12px"><span class="chip">المستثمر الأجنبي</span><span class="chip">بوابة هيئة الاستثمار</span><span class="chip ok">البنك المركزي المصري + الاستثمار</span><span class="chip">رد واحد</span></div>
+<button class="btn" data-a="foreign">جرّب الخدمة</button></div>
 <h2>من الاستفسار إلى الرد</h2><div class="grid">${STAGES.slice(0,4).map((s,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${s[0]}</h3><p class="mut small">المدة المقترحة: ${s[1]}</p></div>`).join('')}</div>
 <h2>الجهات السبع</h2><div class="chips">${E.map(e=>`<span class="chip">${e}</span>`).join('')}</div>`}
 
 function investor(){const o=OPPS[S.sel];const r=S.req.find(x=>x.id===S.cur);return`
 <h1>مسار المستثمر</h1><p class="mut">محاكاة للدخول من بوابة هيئة الاستثمار. اختر فرصة، ثم سجّل استفسارك.</p>
-<h2>1. الفرص الاستثمارية (توضيحية)</h2><div class="grid">${OPPS.map((p,i)=>`<button class="card opp ${i===S.sel?'on':''}" data-a="pick" data-i="${i}">${tag(p.tr)}<h3 style="margin-top:8px">${p.n}</h3><span class="mut small">${p.sec} · ${TR[p.tr][2]}</span></button>`).join('')}</div>
+<h2>1. الفرص الاستثمارية (توضيحية)</h2><div class="grid">${OPPS.map((p,i)=>`<button class="card opp ${i===S.sel?'on':''}" data-a="pick" data-i="${i}">${tag(p.tr)}<h3 style="margin-top:8px">${p.n}</h3><span class="mut small">${p.sec} · ${TR[p.tr][2]}</span>${p.f?'<br><span class="chip ok" style="display:inline-block;margin-top:6px">يحتاج رأي البنك المركزي</span>':''}</button>`).join('')}</div>
 <h2>2. نموذج الطلب الموحد</h2><form class="card" id="f">
 <b>${o.n}</b> ${tag(o.tr)}
-<label for="subj">موضوع الاستفسار</label><textarea id="subj" rows="2" required>ما التراخيص والموافقات المطلوبة لمشروع ${o.n}؟</textarea>
+${o.f?`<label for="cbe">المطلوب من البنك المركزي المصري</label><select id="cbe">${CBE.map(t=>`<option>${t}</option>`).join('')}</select>`:''}
+<label for="subj">موضوع الاستفسار</label><textarea id="subj" rows="2" required>${o.f?cbeQ(CBE[0]):`ما التراخيص والموافقات المطلوبة لمشروع ${o.n}؟`}</textarea>
 <label>الجهات المختصة المقترحة (يراجعها موظف التنسيق)</label><div class="checks">${E.map((e,i)=>`<label><input type="checkbox" name="e" value="${i}" ${o.e.includes(i)?'checked':''}>${e}</label>`).join('')}</div>
 <label>كوادر فنية</label><div class="checks"><label><input type="checkbox" id="cad">أطلب كادرًا فنيًا في: ${o.sp}</label></div>
 <p style="margin-top:14px"><button class="btn" type="submit">تسجيل الاستفسار</button> <span id="err" class="small" style="color:#9B2C1F"></span></p></form>
@@ -124,6 +133,7 @@ function detail(r){const o=OPPS[r.o];let act='';
  const n=S.need.find(x=>x.req===r.id);
  return`<div class="card"><div class="row"><div><b>${r.id}</b> — ${o.n} ${tag(o.tr)}</div><span class="chip ${r.st===4?'ok':'wait'}">${stText(r)}</span></div>
  <p style="margin-top:8px">${esc(r.subj)}</p>
+ ${r.e.includes(5)?'<p class="small" style="background:var(--gold-l);border-radius:8px;padding:6px 10px">مثال توضيحي: الرأي المصرفي يصدر من البنك المركزي المصري وحده، وأي بيانات مصرفية تمر عبر القناة تخضع لضوابطه.</p>':''}
  <div class="steps">${STAGES.map((s,i)=>`<div class="step ${i<r.st||r.st===4?'done':i===r.st?'now':''}"><b>${i+1}. ${s[0]}</b>${s[1]}</div>`).join('')}</div>
  <div class="chips">${r.e.map(i=>`<span class="chip ${r.ok.includes(i)?'ok':'wait'}">${E[i]}: ${r.ok.includes(i)?'رد معتمد':r.st<2?'بانتظار الإحالة والتأكيد':'يُعد الرد'}</span>`).join('')}</div>
  ${r.st===4?`<div class="reply"><h3>الرد الموحد المعتمد</h3><p>بخصوص ${o.n}: راجعت ${r.e.map(i=>E[i]).join(' و')} استفساركم، وهذا رد تجريبي واحد يجمع إجاباتها، دون إعادة طلب المستندات.</p></div>`:`<p style="margin-top:12px">${act}</p><p class="mut small">لا يخرج أي رد للمستثمر قبل اعتماده من كل جهة مختصة.</p>`}
@@ -172,7 +182,9 @@ function render(keep){const k=V[location.hash.slice(1)]?location.hash.slice(1):'
  document.getElementById('app').innerHTML=V[k]();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));scrollTo(0,keep?y:0)}
 addEventListener('hashchange',()=>render());
+document.addEventListener('change',ev=>{if(ev.target.id==='cbe')document.getElementById('subj').value=cbeQ(ev.target.value)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const r=S.req.find(x=>x.id===S.cur);
+ if(a==='foreign'){S.sel=FI;save();location.hash='investor';return}
  if(a==='pick')S.sel=+b.dataset.i;
  else if(a==='open')S.cur=b.dataset.id;
  else if(a==='adv'&&r){const M=['إحالة الطلب للجهات','تأكيد الاختصاص','','إرسال الرد الموحد'];log(r.st===1?r.e.map(i=>E[i]).join('، '):'وحدة التنسيق',M[r.st],r.id);r.st++}
