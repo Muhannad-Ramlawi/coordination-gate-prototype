@@ -51,6 +51,19 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:star
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center;padding:18px}
 @media(max-width:640px){h1{font-size:26px}.hero{padding:22px}.steps{grid-template-columns:1fr}.step{border-top:0;border-inline-start:5px solid var(--line);padding:0 10px}}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600}
+td:first-child{white-space:nowrap}
+@media(max-width:640px){
+header{position:static}
+nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px;font-size:13px;line-height:1.4;background:var(--bg)}
+.btn,.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+button.chip{min-height:44px}
+.checks{flex-direction:column;gap:0}.checks label,.chk{min-height:44px}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+select,input[type=text],textarea{font-size:16px;min-height:44px}
+.grid.two{grid-template-columns:1fr 1fr;gap:10px}.grid.two .card{padding:12px}.grid.two h3{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -58,10 +71,10 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-a
 <div class="demo">نموذج تصوري من عمل طلابي (المشروع رقم ٩) — ليس خدمة حكومية، وكل البيانات توضيحية</div>
 <header><div class="bar">
 <a class="brand" href="#home"><svg viewBox="0 0 400 400" width="44" height="44" aria-hidden="true"><line x1="40.0" y1="222.0" x2="142.0" y2="222.0" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="61.4" y1="142.0" x2="149.8" y2="193.0" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="120.0" y1="83.4" x2="171.0" y2="171.8" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="200.0" y1="62.0" x2="200.0" y2="164.0" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="280.0" y1="83.4" x2="229.0" y2="171.8" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="338.6" y1="142.0" x2="250.2" y2="193.0" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><line x1="360.0" y1="222.0" x2="258.0" y2="222.0" stroke="#12807A" stroke-width="7" stroke-linecap="round"/><circle cx="40.0" cy="222.0" r="19" fill="#12807A"/><circle cx="61.4" cy="142.0" r="19" fill="#12807A"/><circle cx="120.0" cy="83.4" r="19" fill="#12807A"/><circle cx="200.0" cy="62.0" r="19" fill="#12807A"/><circle cx="280.0" cy="83.4" r="19" fill="#12807A"/><circle cx="338.6" cy="142.0" r="19" fill="#12807A"/><circle cx="360.0" cy="222.0" r="19" fill="#12807A"/><path d="M 98 352 L 98 222 A 102 102 0 0 1 302 222 L 302 352" fill="none" stroke="#0B2545" stroke-width="30" stroke-linecap="round"/><circle cx="200" cy="222" r="38" fill="#D9A441"/><path d="M 200 260 L 200 352" stroke="#D9A441" stroke-width="16" stroke-linecap="round"/></svg><div><b>بوابة التنسيق</b><span>الحكومي وخدمات المستثمر</span></div></a>
-<nav><a href="#home">الرئيسية</a><a href="#investor">مسار المستثمر</a><a href="#cadres">مسار الكفاءات</a><a href="#cbe">مراجعة البنك المركزي</a><a href="#dashboard">لوحة المتابعة</a><a href="#about">عن المشروع</a></nav>
+<nav><a href="#home">الرئيسية</a><a href="#investor">مسار المستثمر</a><a href="#cadres">مسار الكفاءات</a><a href="#dashboard">لوحة المتابعة</a><a href="#about">عن المشروع</a></nav>
 </div></header>
 <main id="app"></main>
-<footer>بوابة التنسيق الحكومي وخدمات المستثمر · نموذج تعليمي لمشروع المجموعة رقم (9): الحكومة الرقمية والكوادر الفنية · ديسمبر 2026<br>لا يرسل هذا النموذج أي بيانات؛ ما تجرّبه يبقى في متصفحك فقط. <button class="btn ghost sm" data-a="reset">إعادة ضبط التجربة</button></footer>
+<footer><b style="display:block;color:var(--navy);font-size:13.5px">مشروع طلابي مقدم إلى الأكاديمية الوطنية للتدريب، لأغراض تعليمية فقط، وليس خدمة أو منصة رسمية.</b>بوابة التنسيق الحكومي وخدمات المستثمر · نموذج تعليمي لمشروع المجموعة رقم (9): الحكومة الرقمية والكوادر الفنية · ديسمبر 2026<br>لا يرسل هذا النموذج أي بيانات؛ ما تجرّبه يبقى في متصفحك فقط. <button class="btn ghost sm" data-a="reset">إعادة ضبط التجربة</button></footer>
 <script>
 "use strict";
 const E=['الاستثمار والتجارة الخارجية','الصناعة','البترول والثروة المعدنية','الكهرباء والطاقة المتجددة','المالية','البنك المركزي المصري','التخطيط والتنمية الاقتصادية'];
@@ -112,13 +125,13 @@ function home(){return`
 <h2>خدمة المستثمر الأجنبي (مثال توضيحي)</h2><div class="card"><h3>استفسار يحتاج رأي البنك المركزي المصري</h3>
 <p class="mut">مستثمر أجنبي يسأل عن تحويل رأس المال أو فتح حساب للشركة أو تحويل الأرباح. تحيل وحدة التنسيق الطلب إلى الاستثمار والبنك المركزي، ويصله رد واحد معتمد.</p>
 <div class="chips" style="margin-bottom:12px"><span class="chip">المستثمر الأجنبي</span><span class="chip">بوابة هيئة الاستثمار</span><span class="chip ok">البنك المركزي المصري + الاستثمار</span><span class="chip">رد واحد</span></div>
-<button class="btn" data-a="foreign">جرّب الخدمة</button> <a class="btn ghost" href="#cbe">جرّب دور البنك المركزي</a></div>
+<button class="btn" data-a="foreign">جرّب الخدمة</button></div>
 <h2>من الاستفسار إلى الرد</h2><div class="grid">${STAGES.slice(0,4).map((s,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${s[0]}</h3><p class="mut small">المدة المقترحة: ${s[1]}</p></div>`).join('')}</div>
 <h2>الجهات السبع</h2><div class="chips">${E.map(e=>`<span class="chip">${e}</span>`).join('')}</div>`}
 
 function investor(){const o=OPPS[S.sel];const r=S.req.find(x=>x.id===S.cur);return`
 <h1>مسار المستثمر</h1><p class="mut">محاكاة للدخول من بوابة هيئة الاستثمار. اختر فرصة، ثم سجّل استفسارك.</p>
-<h2>1. الفرص الاستثمارية (توضيحية)</h2><div class="grid">${OPPS.map((p,i)=>`<button class="card opp ${i===S.sel?'on':''}" data-a="pick" data-i="${i}">${tag(p.tr)}<h3 style="margin-top:8px">${p.n}</h3><span class="mut small">${p.sec} · ${TR[p.tr][2]}</span>${p.f?'<br><span class="chip ok" style="display:inline-block;margin-top:6px">يحتاج رأي البنك المركزي</span>':''}</button>`).join('')}</div>
+<h2>1. الفرص الاستثمارية (توضيحية)</h2><div class="grid two">${OPPS.map((p,i)=>`<button class="card opp ${i===S.sel?'on':''}" data-a="pick" data-i="${i}">${tag(p.tr)}<h3 style="margin-top:8px">${p.n}</h3><span class="mut small">${p.sec} · ${TR[p.tr][2]}</span>${p.f?'<br><span class="chip ok" style="display:inline-block;margin-top:6px">يحتاج رأي البنك المركزي</span>':''}</button>`).join('')}</div>
 <h2>2. نموذج الطلب الموحد</h2><form class="card" id="f">
 <b>${o.n}</b> ${tag(o.tr)}
 ${o.f?`<label for="cbe">المطلوب من البنك المركزي المصري</label><select id="cbe">${CBE.map(t=>`<option>${t}</option>`).join('')}</select>`:''}
@@ -133,15 +146,15 @@ ${r?detail(r):'<p class="mut">اختر رقم طلب لعرض حالته.</p>'}`
 function detail(r){const o=OPPS[r.o];let act='';
  if(r.st===0)act=`<button class="btn" data-a="adv">وحدة التنسيق: إحالة الطلب للجهات</button>`;
  if(r.st===1)act=`<button class="btn" data-a="adv">الجهات: تأكيد الاختصاص</button>`;
- if(r.st===2)act=r.e.filter(i=>!r.ok.includes(i)).map(i=>i===5?(waitDoc(r)?`<button class="btn gold" data-a="doc" data-id="${r.id}">المستثمر: إرفاق «${r.cbe.ask}» (محاكاة)</button>`:`<button class="btn" data-a="cbeopen">افتح شاشة مراجعة البنك المركزي</button>`):`<button class="btn" data-a="ok" data-i="${i}">${E[i]}: اعتماد الرد الفني</button>`).join(' ');
+ if(r.st===2)act=r.e.filter(i=>i!==5&&!r.ok.includes(i)).map(i=>`<button class="btn" data-a="ok" data-i="${i}">${E[i]}: اعتماد الرد الفني</button>`).join(' ')||'<span class="small mut">بانتظار مراجعة البنك المركزي أعلاه.</span>';
  if(r.st===3)act=`<button class="btn gold" data-a="adv">وحدة التنسيق: إرسال الرد الموحد عبر هيئة الاستثمار</button>`;
  const n=S.need.find(x=>x.req===r.id);
  return`<div class="card"><div class="row"><div><b>${r.id}</b> — ${o.n} ${tag(o.tr)}</div><span class="chip ${r.st===4?'ok':'wait'}">${stText(r)}</span></div>
  <p style="margin-top:8px">${esc(r.subj)}</p>
- ${r.e.includes(5)?'<p class="small" style="background:var(--gold-l);border-radius:8px;padding:6px 10px">مثال توضيحي: الرأي المصرفي يصدر من البنك المركزي المصري وحده، وأي بيانات مصرفية تمر عبر القناة تخضع لضوابطه.</p>':''}
+ 
  <div class="steps">${STAGES.map((s,i)=>`<div class="step ${i<r.st||r.st===4?'done':i===r.st?'now':''}"><b>${i+1}. ${s[0]}</b>${s[1]}</div>`).join('')}</div>
  <div class="chips">${r.e.map(i=>`<span class="chip ${r.ok.includes(i)?'ok':'wait'}">${E[i]}: ${r.ok.includes(i)?'رد معتمد':r.st<2?'بانتظار الإحالة والتأكيد':i===5?(waitDoc(r)?'يطلب مستندًا':'يراجع الطلب'):'يُعد الرد'}</span>`).join('')}</div>
- ${waitDoc(r)?`<p class="small" style="background:var(--gold-l);border-radius:8px;padding:6px 10px;margin-top:10px"><b>البنك المركزي يطلب:</b> ${r.cbe.ask}</p>`:''}
+ ${r.e.includes(5)?cbePanel(r):''}
  ${r.st===4?`<div class="reply"><h3>الرد الموحد المعتمد</h3><p>بخصوص ${o.n}: راجعت ${r.e.map(i=>E[i]).join(' و')} استفساركم، وهذا رد تجريبي واحد يجمع إجاباتها، دون إعادة طلب المستندات.</p></div>`:`<p style="margin-top:12px">${act}</p><p class="mut small">لا يخرج أي رد للمستثمر قبل اعتماده من كل جهة مختصة.</p>`}
  ${n?`<p class="small" style="margin-top:8px">طلب كادر مرتبط: <a href="#cadres">${n.id} (${esc(n.sp)})</a></p>`:''}</div>`}
 
@@ -168,7 +181,7 @@ function cadres(){return`<h1>مسار الكفاءات الفنية الحكوم
 function dashboard(){const done=S.req.filter(r=>r.st===4).length,open=S.req.length-done,act=S.need.filter(n=>n.st===3).length;
  const by=Object.keys(TR).map(k=>[k,S.req.filter(r=>OPPS[r.o].tr===k).length]);const max=Math.max(1,...by.map(x=>x[1]));
  return`<h1>لوحة المتابعة</h1><p class="mut">أرقام من تجربتك على هذا النموذج، وليست بيانات فعلية.</p>
-<div class="grid">${[[open,'طلبات مفتوحة'],[done,'ردود موحدة وصلت'],[S.need.length,'احتياجات كفاءات'],[act,'تكليفات جارية']].map(k=>`<div class="card kpi"><b>${k[0]}</b>${k[1]}</div>`).join('')}</div>
+<div class="grid two">${[[open,'طلبات مفتوحة'],[done,'ردود موحدة وصلت'],[S.need.length,'احتياجات كفاءات'],[act,'تكليفات جارية']].map(k=>`<div class="card kpi"><b>${k[0]}</b>${k[1]}</div>`).join('')}</div>
 <h2>مستهدفات التجربة (إرشادية)</h2><div class="grid">
 <div class="card"><h3>زمن الرد</h3><p>خفض 30% عن خط الأساس</p><span class="mut small">خط الأساس يُقاس في المرحلة الأولى</span></div>
 <div class="card"><h3>الزيارات والمستندات</h3><p>نقطة اتصال واحدة دون تكرار المستندات</p></div>
@@ -178,40 +191,37 @@ function dashboard(){const done=S.req.filter(r=>r.st===4).length,open=S.req.leng
 <h2>حالة الطلبات</h2><div class="card scroll"><table><tr><th>الطلب</th><th>الفرصة</th><th>الجهات</th><th>الحالة</th></tr>${S.req.map(r=>`<tr><td>${r.id}</td><td>${OPPS[r.o].n}</td><td>${r.e.map(i=>E[i]).join('، ')}</td><td>${stText(r)}</td></tr>`).join('')}</table></div>
 <h2>سجل التدقيق</h2><div class="card scroll"><table><tr><th>الوقت</th><th>المستخدم / الجهة</th><th>العملية</th><th>المرجع</th></tr>${S.log.slice(0,15).map(l=>`<tr>${l.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`}
 
-function cbeCard(r){const c=r.cbe||{t:[],ask:null,got:false};const done=r.ok.includes(5);const all=CHK.every((_,i)=>c.t[i]);let body;
- if(done)body=`<p class="reply">تم اعتماد الرأي المصرفي. ${r.st===4?'وصل الرد الموحد للمستثمر.':r.st===3?'الطلب جاهز لإرسال الرد الموحد.':'بانتظار باقي الجهات.'}</p><button class="btn ghost sm" data-a="track" data-id="${r.id}">تابع من شاشة المستثمر</button>`;
- else if(r.st<2)body=`<p class="mut small">الطلب لم يصل للمراجعة بعد (${STAGES[r.st][0]}).</p><button class="btn sm" data-a="send" data-id="${r.id}">إحالة الطلب للبنك (محاكاة)</button>`;
- else body=`<label>بنود المراجعة (توضيحية)</label>${CHK.map((t,i)=>`<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-chk="${i}" data-id="${r.id}" ${c.t[i]?'checked':''}>${t}</label>`).join('')}
- ${waitDoc(r)?`<p class="small" style="background:var(--gold-l);border-radius:8px;padding:6px 10px;margin-top:10px">بانتظار «${c.ask}» من المستثمر.</p><button class="btn gold sm" data-a="doc" data-id="${r.id}">المستثمر: إرفاق المستند (محاكاة)</button>`
- :`${c.got?`<p class="small reply">وصل من المستثمر: ${c.ask} (مرفق تجريبي).</p>`:''}<p style="margin-top:12px"><button class="btn" data-a="cbeok" data-id="${r.id}" ${all?'':'disabled'}>اعتماد الرأي المصرفي</button> <span class="small mut">${all?'':'أكمل البنود للاعتماد'}</span></p>
- <label for="doc-${r.id}">أو اطلب مستندًا ناقصًا</label><select id="doc-${r.id}" style="max-width:320px">${DOCS.map(d=>`<option>${d}</option>`).join('')}</select> <button class="btn ghost sm" data-a="ask" data-id="${r.id}">إرسال الطلب للمستثمر</button>`}`;
- return`<div class="card" style="margin-bottom:14px"><div class="row"><b>${r.id} — ${OPPS[r.o].n}</b><span class="chip ${done?'ok':'wait'}">${done?'معتمد':waitDoc(r)?stText(r):r.st<2?'لم يصل بعد':'قيد المراجعة'}</span></div><p style="margin:8px 0">${esc(r.subj)}</p>${body}</div>`}
-function cbe(){const l=S.req.filter(r=>r.e.includes(5)).reverse();return`<h1>مراجعة البنك المركزي المصري</h1>
-<p class="mut">محاكاة تعليمية لدور مراجع البنك المركزي: يفحص الطلب، ثم يعتمد رأيه أو يطلب مستندًا ناقصًا. ليست نظامًا للبنك، والبنود أمثلة وليست اشتراطات فعلية.</p>
-${l.length?l.map(cbeCard).join(''):'<div class="card"><p>لا توجد طلبات تحتاج رأي البنك المركزي.</p><button class="btn" data-a="foreign">أنشئ طلبًا لمستثمر أجنبي</button></div>'}`}
+function cbePanel(r){const c=r.cbe||{t:[],ask:null,got:false};const done=r.ok.includes(5),open=r.st===2&&!done,wait=waitDoc(r),all=CHK.every((_,i)=>c.t[i]);
+ let foot='';
+ if(done)foot='<p class="small" style="margin-top:8px"><b>تم اعتماد الرأي المصرفي.</b></p>';
+ else if(!open)foot='<p class="small mut" style="margin-top:8px">تُفعَّل البنود عند وصول الطلب إلى البنك.</p>';
+ else if(wait)foot=`<p class="small" style="background:var(--gold-l);border-radius:8px;padding:6px 10px;margin-top:10px"><b>البنك المركزي يطلب:</b> ${c.ask}</p><button class="btn gold sm" data-a="doc" data-id="${r.id}">المستثمر: إرفاق المستند (محاكاة)</button>`;
+ else foot=`${c.got?`<p class="small" style="margin-top:8px">وصل من المستثمر: ${c.ask} (مرفق تجريبي).</p>`:''}<p style="margin-top:10px"><button class="btn sm" data-a="cbeok" data-id="${r.id}" ${all?'':'disabled'}>اعتماد الرأي المصرفي</button> <span class="small mut">${all?'':'أكمل البنود للاعتماد'}</span></p>
+ <label for="doc-${r.id}">أو اطلب مستندًا ناقصًا</label><select id="doc-${r.id}" style="max-width:320px">${DOCS.map(d=>`<option>${d}</option>`).join('')}</select> <button class="btn ghost sm" data-a="ask" data-id="${r.id}">إرسال الطلب للمستثمر</button>`;
+ return`<div id="cbebox" style="border:1.5px solid var(--teal);border-radius:12px;padding:14px;margin-top:12px"><h3>مراجعة البنك المركزي المصري</h3>
+ <p class="small mut">محاكاة تعليمية: البنود أمثلة وليست اشتراطات فعلية. الرأي المصرفي يصدر من البنك وحده، وأي بيانات مصرفية عبر القناة تخضع لضوابطه.</p>
+ ${CHK.map((t,i)=>`<label class="chk"><input type="checkbox" data-chk="${i}" data-id="${r.id}" ${done||c.t[i]?'checked':''} ${open&&!wait?'':'disabled'}>${t}</label>`).join('')}${foot}</div>`}
 
-function about(){return`<h1>عن المشروع</h1><p>مشروع المجموعة رقم (9) «الحكومة الرقمية والكوادر الفنية» ضمن برنامج تطوير المهارات التقنية والتحليلية للمكاتب الفنية (الدفعة الثانية).</p>
+function about(){return`<h1>عن المشروع</h1><p class="card" style="background:var(--gold-l);border-color:var(--gold);font-weight:700">مشروع طلابي مقدم إلى الأكاديمية الوطنية للتدريب، لأغراض تعليمية فقط، وليس خدمة أو منصة رسمية.</p><p>مشروع المجموعة رقم (9) «الحكومة الرقمية والكوادر الفنية» ضمن برنامج تطوير المهارات التقنية والتحليلية للمكاتب الفنية (الدفعة الثانية).</p>
 <h2>ثلاث فجوات يعالجها</h2><div class="grid"><div class="card"><h3>فجوة التنسيق</h3><p class="mut">استفسارات تنتقل بين الجهات بلا مسار متابعة موحد.</p></div><div class="card"><h3>فجوة تبادل البيانات</h3><p class="mut">تعدد المصادر وغياب التكامل ووسائل تداول غير آمنة.</p></div><div class="card"><h3>فجوة الكوادر</h3><p class="mut">نقص الكوادر المؤهلة وصعوبة نقل الخبرة بين الجهات.</p></div></div>
 <h2>الحوكمة</h2><div class="grid"><div class="card"><h3>لجنة توجيهية</h3><p class="mut">ممثلو الجهات السبع: السياسات وحسم الخلافات.</p></div><div class="card"><h3>وحدة تنسيق يومية</h3><p class="mut">توجيه الطلبات ومتابعة المؤشرات وسجل التدقيق.</p></div><div class="card"><h3>مسؤول اتصال بكل مكتب فني</h3><p class="mut">نقطة التعامل الوحيدة لجهته.</p></div></div>
 <h2>ضوابط الذكاء الاصطناعي</h2><div class="card">تصنيف الاستفسارات ومساعدة الصياغة ومطابقة الكفاءات فقط، مع مراجعة بشرية إلزامية ودون قرارات آلية.</div>`}
 
-const V={home,investor,cadres,cbe,dashboard,about};
+const V={home,investor,cadres,dashboard,about};
 function render(keep){const k=V[location.hash.slice(1)]?location.hash.slice(1):'home';const y=scrollY;
  document.getElementById('app').innerHTML=V[k]();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));scrollTo(0,keep?y:0)}
-addEventListener('hashchange',()=>render());
+let goCheck=false;
+addEventListener('hashchange',()=>{render();if(goCheck){goCheck=false;const e=document.getElementById('cbebox');if(e)e.scrollIntoView({block:'start'})}});
 document.addEventListener('change',ev=>{const k=ev.target.dataset.chk;if(k!=null){const q=S.req.find(x=>x.id===ev.target.dataset.id);cb(q).t[+k]=ev.target.checked;save();render(true);return}
  if(ev.target.id==='cbe')document.getElementById('subj').value=cbeQ(ev.target.value)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const r=S.req.find(x=>x.id===S.cur);
- if(a==='foreign'){S.sel=FI;save();location.hash='investor';return}
+ if(a==='foreign'){S.sel=FI;const q=[...S.req].reverse().find(x=>x.e.includes(5)&&x.st<4);if(q)S.cur=q.id;goCheck=!!q;save();location.hash='investor';return}
  if(a==='pick')S.sel=+b.dataset.i;
  else if(a==='open')S.cur=b.dataset.id;
  else if(a==='adv'&&r){const M=['إحالة الطلب للجهات','تأكيد الاختصاص','','إرسال الرد الموحد'];log(r.st===1?r.e.map(i=>E[i]).join('، '):'وحدة التنسيق',M[r.st],r.id);r.st++}
  else if(a==='ok'&&r){const i=+b.dataset.i;r.ok.push(i);log(E[i],'اعتماد الرد الفني',r.id);if(r.e.every(x=>r.ok.includes(x)))r.st=3}
- else if(a==='cbeopen'){location.hash='cbe';return}
- else if(a==='track'){S.cur=b.dataset.id;save();location.hash='investor';return}
- else if(['send','ask','doc','cbeok'].includes(a)){const q=S.req.find(x=>x.id===b.dataset.id);if(!q)return;const c=cb(q);
-  if(a==='send'){q.st=2;log('وحدة التنسيق','إحالة الطلب وتأكيد الاختصاص',q.id)}
+ else if(['ask','doc','cbeok'].includes(a)){const q=S.req.find(x=>x.id===b.dataset.id);if(!q)return;const c=cb(q);
   if(a==='ask'){c.ask=document.getElementById('doc-'+q.id).value;c.got=false;log(E[5],'طلب مستند: '+c.ask,q.id)}
   if(a==='doc'){c.got=true;log('المستثمر (تجريبي)','إرفاق: '+c.ask,q.id)}
   if(a==='cbeok'){if(!CHK.every((_,i)=>c.t[i]))return;q.ok.push(5);log(E[5],'اعتماد الرأي المصرفي',q.id);if(q.e.every(x=>q.ok.includes(x)))q.st=3}}
